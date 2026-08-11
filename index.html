@@ -99,7 +99,8 @@ function shownamedesc()
 
 var publicationTagMapById = {
 	"1001": ["embodied-ai"],
-	"64": ["embodied-ai"],
+	"65": ["embodied-ai"],
+	"64": ["3d-vision"],
 	"63": ["embodied-ai"],
 	"62": ["embodied-ai"],
 	"61": ["human-modeling"],
@@ -424,7 +425,34 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Weichen Xu<sup>*</sup>, Zhenhua Liu<sup>*</sup>, Lin Luo, Yaobo Liang, Chengtang Yao, Qingyu Mei, Jian Cao, Xixin Cao, Xing Zhang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span>, Baining Guo<br/>
 	<span class="jlyang_d_i_c_name">Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution</span><br/>
 	<span class="jlyang_d_i_c_refer">arXiv preprint, 2026</span><br/>
-	[<a href="#" onclick="show('64','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('64','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2608.03483">PDF</a>] [<a target="_blank" href="https://fleetfootwork.github.io/BCP/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2608.03483">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2608.03483">arXiv</a>]<br/>
+	[<a href="#" onclick="show('65','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('65','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2608.03483">PDF</a>] [<a target="_blank" href="https://fleetfootwork.github.io/BCP/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2608.03483">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2608.03483">arXiv</a>]<br/>
+	(<sup>*</sup>: Equal contributions <sup>$</sup>: Corresponding author)
+	</td>
+	</tr>
+	<tr style="width:100%;height:100%">
+	<td></td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
+	<div id="65_abstract">
+		Existing chunk-based Vision-Language-Action (VLA) models execute a fixed number of actions (i.e., execution horizon) before replanning, turning replanning into a task-agnostic periodic schedule that is independent of task progress. As a result, when no replanning boundary falls before a critical manipulation stage, it is executed from a stale chunk rather than a freshly replanned one. To address this limitation, we propose Bernoulli-Continuation Policy (BCP), a lightweight, plug-and-play framework for adaptive horizon execution that keeps the base VLA frozen. Given a fixed-length action chunk, its continuation head decomposes execution-horizon selection into a sequence of continue-or-replan decisions, which imposes an ordinal, prefix-sharing inductive bias over candidate horizons rather than treating them as independent classes. Since the optimal horizon for each chunk is not observable, we train this head with reinforcement learning from trajectory-level outcomes and introduce a Replanning-Efficiency Reward that jointly rewards task success and efficient VLA usage, discouraging the policy from collapsing to unnecessarily short horizons. On RoboTwin 2.0 with LingBot-VLA as the base policy, BCP improves the average success rate by +11.08% on 13 low-success tasks and from 89.88% to 93.94% (+4.06%) across all 50 tasks. Although trained only under the Clean setting, BCP generalizes to the Randomized setting, raising the average success rate by +4.06%. It also transfers to a different base policy π0.5, achieving a better result on LIBERO (+1.7%) and, notably, on the harder LIBERO-PRO (+6.8%), where its advantage widens as tasks become more difficult. On a real robot, BCP lifts success from 74% to 92% and from 44% to 84% on two manipulation tasks. Meanwhile, its negligible overhead, combined with higher success, makes BCP's overall runtime even lower than the fixed-horizon baselines.
+	</div>
+	<div id="65_bibtex">
+	@article{xu2026continue,<br/>
+	&nbsp;&nbsp;author = {Xu, Weichen and Liu, Zhenhua and Luo, Lin and Liang, Yaobo and Yao, Chengtang and Mei, Qingyu and Cao, Jian and Cao, Xixin and Zhang, Xing and Yang, Jiaolong and  Guo, Baining},<br/>
+	&nbsp;&nbsp;title = {Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution},<br/>
+	&nbsp;&nbsp;inproceedings = {arXiv preprint arXiv:2608.03483},<br/>
+	&nbsp;&nbsp;year = {2026}<br/>
+	}
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td width="132px"><a name="musevla" id="musevla"><img src="arxiv26_moge3.jpg" width="140"/></a>
+	</td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Lingyu Kong<sup>*</sup>, Ruicheng Li<sup>*</sup>, Ruicheng Wang<sup>*</sup>, Sicheng Xu, Chengtang Yao, Jianfeng Xiang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span><br/>
+	<span class="jlyang_d_i_c_name">MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement</span><br/>
+	<span class="jlyang_d_i_c_refer">arXiv preprint, 2026</span><br/>
+	[<a href="#" onclick="show('64','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('64','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2607.17967">PDF</a>] [<a target="_blank" href="https://qft-333.github.io/moge3page/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2607.17967">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2607.17967">arXiv</a>]<br/>
 	(<sup>*</sup>: Equal contributions <sup>$</sup>: Corresponding author)
 	</td>
 	</tr>
@@ -432,13 +460,13 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 	<td></td>
 	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
 	<div id="64_abstract">
-		Existing chunk-based Vision-Language-Action (VLA) models execute a fixed number of actions (i.e., execution horizon) before replanning, turning replanning into a task-agnostic periodic schedule that is independent of task progress. As a result, when no replanning boundary falls before a critical manipulation stage, it is executed from a stale chunk rather than a freshly replanned one. To address this limitation, we propose Bernoulli-Continuation Policy (BCP), a lightweight, plug-and-play framework for adaptive horizon execution that keeps the base VLA frozen. Given a fixed-length action chunk, its continuation head decomposes execution-horizon selection into a sequence of continue-or-replan decisions, which imposes an ordinal, prefix-sharing inductive bias over candidate horizons rather than treating them as independent classes. Since the optimal horizon for each chunk is not observable, we train this head with reinforcement learning from trajectory-level outcomes and introduce a Replanning-Efficiency Reward that jointly rewards task success and efficient VLA usage, discouraging the policy from collapsing to unnecessarily short horizons. On RoboTwin 2.0 with LingBot-VLA as the base policy, BCP improves the average success rate by +11.08% on 13 low-success tasks and from 89.88% to 93.94% (+4.06%) across all 50 tasks. Although trained only under the Clean setting, BCP generalizes to the Randomized setting, raising the average success rate by +4.06%. It also transfers to a different base policy π0.5, achieving a better result on LIBERO (+1.7%) and, notably, on the harder LIBERO-PRO (+6.8%), where its advantage widens as tasks become more difficult. On a real robot, BCP lifts success from 74% to 92% and from 44% to 84% on two manipulation tasks. Meanwhile, its negligible overhead, combined with higher success, makes BCP's overall runtime even lower than the fixed-horizon baselines.
+		Monocular geometry estimation has recently achieved impressive performance across diverse scenes. However, state-of-the-art models still face notable distortion in local 3D structure, especially in fine details, like thin structures and small objects. We attribute this limitation to an architectural mismatch: most current models decode 3D geometry within a 2D parameterization, where feature interactions are governed by image-plane proximity rather than true 3D spatial relationships. This inadvertently mixes features from geometrically distant surfaces, resulting in over-smoothed geometry particularly around thin or elongated structure. In this paper, we propose MoGe-3, a fine-detail monocular geometry estimation model with Self-Guided Sparse 3D Refinement (SSR) that lifts monocular geometry modeling from 2D image space to 3D space for high-fidelity metric-scale point maps. MoGe-3 lifts the coarse point map from a foundation base model onto a sparse voxel shell and refines it via SSR. The SSR employs sparse convolutions that aggregate features based on 3D spatial locality, avoiding feature mixing across depth discontinuities. Extensive experiments on diverse datasets demonstrate that MoGe-3 significantly outperforms existing approaches in recovering fine detailed 3D geometry across both quantitative metrics and qualitative visualizations.
 	</div>
 	<div id="64_bibtex">
-	@article{xu2026continue,<br/>
-	&nbsp;&nbsp;author = {Xu, Weichen and Liu, Zhenhua and Luo, Lin and Liang, Yaobo and Yao, Chengtang and Mei, Qingyu and Cao, Jian and Cao, Xixin and Zhang, Xing and Yang, Jiaolong and  Guo, Baining},<br/>
-	&nbsp;&nbsp;title = {Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution},<br/>
-	&nbsp;&nbsp;inproceedings = {arXiv preprint arXiv:2608.03483},<br/>
+	@article{liu2026musevla,<br/>
+	&nbsp;&nbsp;author = {Kong, Lingyu and Li, Ruicheng and Wang, Ruicheng and Xu, Sicheng and Yao, Chengtang and Xiang, Jianfeng and Yang, Jiaolong},<br/>
+	&nbsp;&nbsp;title = {MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement},<br/>
+	&nbsp;&nbsp;inproceedings = {arXiv preprint arXiv:2607.17967},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
 	}
 	</div>
@@ -470,7 +498,6 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 	</div>
 	</td>
 </tr>
-
 
 <tr>
 	<td width="132px"><a name="Human2VLA" id="Human2VLA"><img src="ijcai26_humanvideotovla.jpg" width="140"/></a>
