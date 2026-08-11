@@ -99,6 +99,7 @@ function shownamedesc()
 
 var publicationTagMapById = {
 	"1001": ["embodied-ai"],
+	"64": ["embodied-ai"],
 	"63": ["embodied-ai"],
 	"62": ["embodied-ai"],
 	"61": ["human-modeling"],
@@ -296,9 +297,9 @@ Yang (杨): the family name from my forefathers, the sixth most common surname i
 <td width="100%;overflow:scroll;">
 <div style="padding-left:1px;height:185px;width:910px;overflow:scroll;overflow-x:hidden;">
 <span style="color:#c90000;">
-[07/03/2026] <i>Invited to give talks at <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://mp.weixin.qq.com/s/9GxDWbRvKQyr5-wnca9Few">2026 AGIBot World Developer Day</a> and <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://m.csig.org.cn/23/202607/53609.html">Summer3DV</a>.</i><br/>
+[07/03/2026] <i>Invited to give talks at <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://mp.weixin.qq.com/s/9GxDWbRvKQyr5-wnca9Few">2026 AGIBot World Developer Day</a> and <a style="color:#c90000;text-decoration:underline;" target="_blank" href="#">Summer3DV</a>.</i><br/>
 [06/18/2026] <i>4 papers accepted by ECCV'26.</i><br/>
-[06/05/2026] <i>Our <a style="color:#c90000;text-decoration:underline;" href="#TRELLIS2" onclick="show2('59','abstract');">TRELLIS.2</a> paper received <a style="color:#c90000;text-decoration:underline;" href="TRELLIS2_CVPR26_Best_Student_Paper_Award.png" target="_blank">CVPR'26 Best Student Paper Award</a> (1/16092 submissions). Congrats to all co-authors!</i><br/>
+[06/05/2026] <i>Our <a style="color:#c90000;text-decoration:underline;" href="#TRELLIS-2" onclick="show2('59','abstract');">TRELLIS.2</a> paper received <a style="color:#c90000;text-decoration:underline;" href="TRELLIS2_CVPR26_Best_Student_Paper_Award.png" target="_blank">CVPR'26 Best Student Paper Award</a> (1/16092 submissions). Congrats to all co-authors!</i><br/>
 [05/09/2026] <i>Invited to give a Tutorial on "Spatial Intelligence" at <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://valser.org/2026/#/tutorial">VALSE 2026</a>.</i><br/>
 [04/17/2026] <i>Invited to give a talk at <a style="color:#c90000;text-decoration:underline;" target="_blank" href="http://china3dv.csig.org.cn/2026/schedule.html">China3DV 2026</a> on 3D Generation.</i><br/>
 [02/21/2026] <i>6 papers accepted by CVPR'26.</i><br/>
@@ -416,6 +417,33 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 </table>
 
 <table id="jlyang_papertable" style="width:100%;margin-top:8px;" border="0" cellpadding="0" cellspacing="0">
+
+<tr>
+	<td width="132px"><a name="BCP" id="BCP"><img src="arxiv26_bcp.jpg" width="140"/></a>
+	</td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Weichen Xu<sup>*</sup>, Zhenhua Liu<sup>*</sup>, Lin Luo, Yaobo Liang, Chengtang Yao, Qingyu Mei, Jian Cao, Xixin Cao, Xing Zhang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span>, Baining Guo<br/>
+	<span class="jlyang_d_i_c_name">Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution</span><br/>
+	<span class="jlyang_d_i_c_refer">arXiv preprint, 2026</span><br/>
+	[<a href="#" onclick="show('64','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('64','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2608.03483">PDF</a>] [<a target="_blank" href="https://fleetfootwork.github.io/BCP/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2608.03483">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2608.03483">arXiv</a>]<br/>
+	(<sup>*</sup>: Equal contributions <sup>$</sup>: Corresponding author)
+	</td>
+	</tr>
+	<tr style="width:100%;height:100%">
+	<td></td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
+	<div id="64_abstract">
+		Existing chunk-based Vision-Language-Action (VLA) models execute a fixed number of actions (i.e., execution horizon) before replanning, turning replanning into a task-agnostic periodic schedule that is independent of task progress. As a result, when no replanning boundary falls before a critical manipulation stage, it is executed from a stale chunk rather than a freshly replanned one. To address this limitation, we propose Bernoulli-Continuation Policy (BCP), a lightweight, plug-and-play framework for adaptive horizon execution that keeps the base VLA frozen. Given a fixed-length action chunk, its continuation head decomposes execution-horizon selection into a sequence of continue-or-replan decisions, which imposes an ordinal, prefix-sharing inductive bias over candidate horizons rather than treating them as independent classes. Since the optimal horizon for each chunk is not observable, we train this head with reinforcement learning from trajectory-level outcomes and introduce a Replanning-Efficiency Reward that jointly rewards task success and efficient VLA usage, discouraging the policy from collapsing to unnecessarily short horizons. On RoboTwin 2.0 with LingBot-VLA as the base policy, BCP improves the average success rate by +11.08% on 13 low-success tasks and from 89.88% to 93.94% (+4.06%) across all 50 tasks. Although trained only under the Clean setting, BCP generalizes to the Randomized setting, raising the average success rate by +4.06%. It also transfers to a different base policy π0.5, achieving a better result on LIBERO (+1.7%) and, notably, on the harder LIBERO-PRO (+6.8%), where its advantage widens as tasks become more difficult. On a real robot, BCP lifts success from 74% to 92% and from 44% to 84% on two manipulation tasks. Meanwhile, its negligible overhead, combined with higher success, makes BCP's overall runtime even lower than the fixed-horizon baselines.
+	</div>
+	<div id="64_bibtex">
+	@article{xu2026continue,<br/>
+	&nbsp;&nbsp;author = {Xu, Weichen and Liu, Zhenhua and Luo, Lin and Liang, Yaobo and Yao, Chengtang and Mei, Qingyu and Cao, Jian and Cao, Xixin and Zhang, Xing and Yang, Jiaolong and  Guo, Baining},<br/>
+	&nbsp;&nbsp;title = {Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution},<br/>
+	&nbsp;&nbsp;inproceedings = {arXiv preprint arXiv:2608.03483},<br/>
+	&nbsp;&nbsp;year = {2026}<br/>
+	}
+	</div>
+	</td>
+</tr>
 
 <tr>
 	<td width="132px"><a name="musevla" id="musevla"><img src="arxiv26_musevla.jpg" width="140"/></a>
@@ -2301,7 +2329,7 @@ Machine Vision and Applications (MVA)<br/>
 
 <div id="jlyang_footer" style="-webkit-text-size-adjust:100%;">
 <b><i>Declaimer:</i></b> <i>Papers provided on this page are for personal, research use only; copyright and all rights therein are retained by authors and/or other copyright holders.</i><br/>
-<b><i>Last update: Jun 30, 2026</i></b><br/>
+<b><i>Last update: Aug 6, 2026</i></b><br/>
 
 </div>
 </div>
