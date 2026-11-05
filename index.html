@@ -99,9 +99,11 @@ function shownamedesc()
 
 var publicationTagMapById = {
 	"1001": ["embodied-ai"],
-	"68": ["embodied-ai"],
-	"67": ["3d-vision"],
-	"66": ["embodied-ai"],
+	"70": ["embodied-ai"],
+	"69": ["embodied-ai"],
+	"68": ["3d-vision"],
+	"67": ["embodied-ai"],
+	"66": ["3d-generation", "3d-vision"],
 	"65": ["embodied-ai"],
 	"64": ["3d-generation", "3d-vision"],
 	"63": ["embodied-ai"],
@@ -301,6 +303,8 @@ Yang (杨): the family name from my forefathers, the sixth most common surname i
 <td width="100%;overflow:scroll;">
 <div style="padding-left:1px;height:199px;width:910px;overflow:scroll;overflow-x:hidden;">
 <span style="color:#c90000;">
+[09/25/2026] <i>4 papers accepted by NeurIPS'26.</i><br/>
+[09/15/2024] <i>Invited to be an Area Chair for <a style="color:#c90000;text-decoration:underline;" href="https://cvpr.thecvf.com/Conferences/2027" target="_blank">CVPR 2027</a>.</i><br/>
 [08/19/2026] <i>Invited to be the panelist of <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://www.worldrobotconference.com/expo/event/250.html">WRC'26 "The Evolution of Embodied AI Foundation Models" Forum</a> organized by <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://www.galbot.com/">GalBot</a>.</i><br/>
 [07/18/2026] <i><a style="color:#c90000;text-decoration:underline;" href="#trellis" onclick="show2('49','abstract');">TRELLIS</a> paper received <a style="color:#c90000;text-decoration:underline;" href="TRELLIS_WAIC26_Award.jpg" target="_blank">WAIC'26 Youth Outstanding Paper Nomination Award</a> (Top 20). Congrats to Jianfeng and all.</i><br/>
 [07/03/2026] <i>Invited to give talks at <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://mp.weixin.qq.com/s/9GxDWbRvKQyr5-wnca9Few">2026 AGIBot World Developer Day</a> and <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://www.csig.org.cn/23/202607/53609.html">Summer3DV</a>.</i><br/>
@@ -433,48 +437,21 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Weichen Xu<sup>*</sup>, Zhenhua Liu<sup>*</sup>, Lin Luo, Yaobo Liang, Chengtang Yao, Qingyu Mei, Jian Cao, Xixin Cao, Xing Zhang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span>, Baining Guo<br/>
 	<span class="jlyang_d_i_c_name">Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution</span><br/>
 	<span class="jlyang_d_i_c_refer">arXiv preprint, 2026</span><br/>
-	[<a href="#" onclick="show('68','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('68','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2608.03483">PDF</a>] [<a target="_blank" href="https://fleetfootwork.github.io/BCP/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2608.03483">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2608.03483">arXiv</a>]<br/>
+	[<a href="#" onclick="show('70','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('70','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2608.03483">PDF</a>] [<a target="_blank" href="https://fleetfootwork.github.io/BCP/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2608.03483">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2608.03483">arXiv</a>]<br/>
 	(<sup>*</sup>: Equal contributions <sup>$</sup>: Corresponding author)
 	</td>
 	</tr>
 	<tr style="width:100%;height:100%">
 	<td></td>
 	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
-	<div id="68_abstract">
+	<div id="70_abstract">
 		Existing chunk-based Vision-Language-Action (VLA) models execute a fixed number of actions (i.e., execution horizon) before replanning, turning replanning into a task-agnostic periodic schedule that is independent of task progress. As a result, when no replanning boundary falls before a critical manipulation stage, it is executed from a stale chunk rather than a freshly replanned one. To address this limitation, we propose Bernoulli-Continuation Policy (BCP), a lightweight, plug-and-play framework for adaptive horizon execution that keeps the base VLA frozen. Given a fixed-length action chunk, its continuation head decomposes execution-horizon selection into a sequence of continue-or-replan decisions, which imposes an ordinal, prefix-sharing inductive bias over candidate horizons rather than treating them as independent classes. Since the optimal horizon for each chunk is not observable, we train this head with reinforcement learning from trajectory-level outcomes and introduce a Replanning-Efficiency Reward that jointly rewards task success and efficient VLA usage, discouraging the policy from collapsing to unnecessarily short horizons. On RoboTwin 2.0 with LingBot-VLA as the base policy, BCP improves the average success rate by +11.08% on 13 low-success tasks and from 89.88% to 93.94% (+4.06%) across all 50 tasks. Although trained only under the Clean setting, BCP generalizes to the Randomized setting, raising the average success rate by +4.06%. It also transfers to a different base policy π0.5, achieving a better result on LIBERO (+1.7%) and, notably, on the harder LIBERO-PRO (+6.8%), where its advantage widens as tasks become more difficult. On a real robot, BCP lifts success from 74% to 92% and from 44% to 84% on two manipulation tasks. Meanwhile, its negligible overhead, combined with higher success, makes BCP's overall runtime even lower than the fixed-horizon baselines.
 	</div>
-	<div id="68_bibtex">
+	<div id="70_bibtex">
 	@article{xu2026continue,<br/>
 	&nbsp;&nbsp;author = {Xu, Weichen and Liu, Zhenhua and Luo, Lin and Liang, Yaobo and Yao, Chengtang and Mei, Qingyu and Cao, Jian and Cao, Xixin and Zhang, Xing and Yang, Jiaolong and  Guo, Baining},<br/>
 	&nbsp;&nbsp;title = {Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution},<br/>
-	&nbsp;&nbsp;inproceedings = {arXiv preprint arXiv:2608.03483},<br/>
-	&nbsp;&nbsp;year = {2026}<br/>
-	}
-	</div>
-	</td>
-</tr>
-
-<tr>
-	<td width="132px"><a name="musevla" id="musevla"><img src="arxiv26_moge3.jpg" width="140"/></a>
-	</td>
-	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Lingyu Kong<sup>*</sup>, Ruicheng Li<sup>*</sup>, Ruicheng Wang<sup>*</sup>, Sicheng Xu, Chengtang Yao, Jianfeng Xiang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span><br/>
-	<span class="jlyang_d_i_c_name">MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement</span><br/>
-	<span class="jlyang_d_i_c_refer">arXiv preprint, 2026</span><br/>
-	[<a href="#" onclick="show('67','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('67','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2607.17967">PDF</a>] [<a target="_blank" href="https://qft-333.github.io/moge3page/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2607.17967">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2607.17967">arXiv</a>]<br/>
-	(<sup>*</sup>: Equal contributions <sup>$</sup>: Corresponding author)
-	</td>
-	</tr>
-	<tr style="width:100%;height:100%">
-	<td></td>
-	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
-	<div id="67_abstract">
-		Monocular geometry estimation has recently achieved impressive performance across diverse scenes. However, state-of-the-art models still face notable distortion in local 3D structure, especially in fine details, like thin structures and small objects. We attribute this limitation to an architectural mismatch: most current models decode 3D geometry within a 2D parameterization, where feature interactions are governed by image-plane proximity rather than true 3D spatial relationships. This inadvertently mixes features from geometrically distant surfaces, resulting in over-smoothed geometry particularly around thin or elongated structure. In this paper, we propose MoGe-3, a fine-detail monocular geometry estimation model with Self-Guided Sparse 3D Refinement (SSR) that lifts monocular geometry modeling from 2D image space to 3D space for high-fidelity metric-scale point maps. MoGe-3 lifts the coarse point map from a foundation base model onto a sparse voxel shell and refines it via SSR. The SSR employs sparse convolutions that aggregate features based on 3D spatial locality, avoiding feature mixing across depth discontinuities. Extensive experiments on diverse datasets demonstrate that MoGe-3 significantly outperforms existing approaches in recovering fine detailed 3D geometry across both quantitative metrics and qualitative visualizations.
-	</div>
-	<div id="67_bibtex">
-	@article{liu2026musevla,<br/>
-	&nbsp;&nbsp;author = {Kong, Lingyu and Li, Ruicheng and Wang, Ruicheng and Xu, Sicheng and Yao, Chengtang and Xiang, Jianfeng and Yang, Jiaolong},<br/>
-	&nbsp;&nbsp;title = {MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement},<br/>
-	&nbsp;&nbsp;inproceedings = {arXiv preprint arXiv:2607.17967},<br/>
+	&nbsp;&nbsp;journal = {arXiv preprint arXiv:2608.03483},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
 	}
 	</div>
@@ -487,20 +464,102 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Xingyuming Liu, Ruichun Ma, Heyu Guo, Qixiu Li, Qingwen Yang, Lin Luo, Shiqi Jiang, Chenren Xu, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang</span>, Baining Guo<br/>
 	<span class="jlyang_d_i_c_name">MuseVLA: An Adaptive Multimodal Sensing Vision-Language-Action Model for Robotic Manipulation</span><br/>
 	<span class="jlyang_d_i_c_refer">arXiv preprint, 2026</span><br/>
-	[<a href="#" onclick="show('66','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('66','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2606.17598">PDF</a>] [<a target="_blank" href="https://arxiv.org/abs/2606.17598">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2606.17598">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2606.17598">arXiv</a>]<br/>
+	[<a href="#" onclick="show('69','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('69','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2606.17598">PDF</a>] [<a target="_blank" href="https://arxiv.org/abs/2606.17598">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2606.17598">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2606.17598">arXiv</a>]<br/>
+	</td>
+	</tr>
+	<tr style="width:100%;height:100%">
+	<td></td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
+	<div id="69_abstract">
+		Humans naturally leverage diverse sensing modalities to interact with the physical world, while most Vision-Language-Action (VLA) models for robotics rely solely on RGB observations. This limits their ability to perceive physical properties that are difficult or impossible to infer from RGB cameras, such as temperature, sound, or radar response. We present MuseVLA, an adaptive multimodal sensing VLA model that integrates novel sensors as on-demand tools for robotic manipulation. Given a task instruction and visual context, MuseVLA first generates a sensor token and target description that select the sensing modality to invoke and what to attend to, analogous to a tool call with arguments. It then converts the selected sensor measurement into a grounded sensor image, a unified intermediate representation that encodes heterogeneous readings for multimodal fusion and action generation. This design decouples sensor-specific processing from the VLA backbone, enabling efficient integration of diverse modalities. To reduce the need for expensive multisensory robot datasets, we further introduce a data synthesis pipeline that augments existing RGB video datasets with grounded sensor images, enabling generalization to unseen sensor-guided tasks. We evaluate MuseVLA on a real-world robot across challenging dexterous hand manipulation tasks that require multimodal sensing inputs, including temperature-guided pick-and-place, audio-driven object search, and radar-assisted hidden object retrieval. MuseVLA achieves 80.6% success rate on average, outperforming RGB-only and multisensory VLA baselines significantly, and exhibits strong zero-shot capabilities on unseen tasks.
+	</div>
+	<div id="69_bibtex">
+	@article{liu2026musevla,<br/>
+	&nbsp;&nbsp;author = {Liu, Xingyuming and Ma, Ruichun and Guo, Heyu and Li, Qixiu and Yang, Qingwen and Luo, Lin and Jiang, Shiqi and Xu, Chenren and Yang, Jiaolong and Guo, Baining},<br/>
+	&nbsp;&nbsp;title = {MuseVLA: An Adaptive Multimodal Sensing Vision-Language-Action Model for Robotic Manipulation},<br/>
+	&nbsp;&nbsp;journal = {arXiv preprint arXiv:2606.17598},<br/>
+	&nbsp;&nbsp;year = {2026}<br/>
+	}
+	</div>
+	</td>
+</tr>
+
+
+<tr>
+	<td width="132px"><a name="moge3" id="moge3"><img src="neurips26_moge3.jpg" width="140"/></a>
+	</td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Lingyu Kong<sup>*</sup>, Ruicheng Li<sup>*</sup>, Ruicheng Wang<sup>*</sup>, Sicheng Xu, Chengtang Yao, Jianfeng Xiang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span><br/>
+	<span class="jlyang_d_i_c_name">MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement</span><br/>
+	<span class="jlyang_d_i_c_refer">The 40th Annual Conference on Neural Information Processing Systems <b>(NeurIPS2026)</b></span><br/>
+	[<a href="#" onclick="show('68','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('68','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2607.17967">PDF</a>] [<a target="_blank" href="https://qft-333.github.io/moge3page/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2607.17967">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2607.17967">arXiv</a>]<br/>
+	(<sup>*</sup>: Equal contributions <sup>$</sup>: Corresponding author)
+	</td>
+	</tr>
+	<tr style="width:100%;height:100%">
+	<td></td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
+	<div id="68_abstract">
+		Monocular geometry estimation has recently achieved impressive performance across diverse scenes. However, state-of-the-art models still face notable distortion in local 3D structure, especially in fine details, like thin structures and small objects. We attribute this limitation to an architectural mismatch: most current models decode 3D geometry within a 2D parameterization, where feature interactions are governed by image-plane proximity rather than true 3D spatial relationships. This inadvertently mixes features from geometrically distant surfaces, resulting in over-smoothed geometry particularly around thin or elongated structure. In this paper, we propose MoGe-3, a fine-detail monocular geometry estimation model with Self-Guided Sparse 3D Refinement (SSR) that lifts monocular geometry modeling from 2D image space to 3D space for high-fidelity metric-scale point maps. MoGe-3 lifts the coarse point map from a foundation base model onto a sparse voxel shell and refines it via SSR. The SSR employs sparse convolutions that aggregate features based on 3D spatial locality, avoiding feature mixing across depth discontinuities. Extensive experiments on diverse datasets demonstrate that MoGe-3 significantly outperforms existing approaches in recovering fine detailed 3D geometry across both quantitative metrics and qualitative visualizations.
+	</div>
+	<div id="68_bibtex">
+	@inproceedings{kong2026moge3,<br/>
+	&nbsp;&nbsp;author = {Kong, Lingyu and Li, Ruicheng and Wang, Ruicheng and Xu, Sicheng and Yao, Chengtang and Xiang, Jianfeng and Yang, Jiaolong},<br/>
+	&nbsp;&nbsp;title = {MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement},<br/>
+	&nbsp;&nbsp;booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},<br/>
+	&nbsp;&nbsp;year = {2026}<br/>
+	}
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td width="132px"><a name="TaskGround" id="TaskGround"><img src="neurips26_taskground.jpg" width="140"/></a>
+	</td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Zhiyuan Feng, Yu Deng, Ruichuan An, Zhenhua Liu, Qixiu Li, Keming Wu, Zhiying Du, Weijie Wang, Haoxiao Wang, Shuang Chen, Sicheng Xu, Yaobo Liang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span>, Baining Guo<br/>
+	<span class="jlyang_d_i_c_name">TaskGround: Structured Executable Task Inference for Full-Scene Household Reasoning</span><br/>
+	<span class="jlyang_d_i_c_refer">The 40th Annual Conference on Neural Information Processing Systems <b>(NeurIPS2026)</b></span><br/>
+	[<a href="#" onclick="show('67','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('67','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2605.18109">PDF</a>] [<a target="_blank" href="https://aaronfengzy.github.io/TaskGround/">Webpage</a>] [<a target="_blank" href="https://arxiv.org/abs/2605.18109">arXiv</a>]<br/>
+	(<sup>$</sup>: Corresponding author)
+	</td>
+	</tr>
+	<tr style="width:100%;height:100%">
+	<td></td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
+	<div id="67_abstract">
+		TaskGround helps household agents translate everyday requests and full-home scene information into executable plans. Its training-free Ground-Infer-Execute pipeline selects relevant scene entities, derives task requirements and their ordering, and produces grounded skill-level actions. The accompanying FullHome benchmark contains 400 human-validated tasks. Experiments show improved success across proprietary and open-weight models; Qwen3.5-9B becomes competitive with directly prompted GPT-5, with input-token savings of up to 18 times.
+	</div>
+	<div id="67_bibtex">
+	@inproceedings{feng2026taskground,<br/>
+	&nbsp;&nbsp;author = {Feng, Zhiyuan and Deng, Yu and An, Ruichuan and Liu, Zhenhua and Li, Qixiu and Wu, Keming and Du, Zhiying and Wang, Weijie and Wang, Haoxiao and Chen, Shuang and Xu, Sicheng and Liang, Yaobo and Yang, Jiaolong and Guo, Baining},<br/>
+	&nbsp;&nbsp;title = {TaskGround: Structured Executable Task Inference for Full-Scene Household Reasoning},<br/>
+	&nbsp;&nbsp;booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},<br/>
+	&nbsp;&nbsp;year = {2026}<br/>
+	}
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td width="132px"><a name="LSM" id="LSM"><img src="neurips26_LSM.jpg" width="140"/></a>
+	</td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;"><a target="_blank" href="https://yuegao.me/" class="jlyang_d_i_authorurl">Yue Gao</a><sup>*</sup>, <a target="_blank" href="https://chen-geng.com/" class="jlyang_d_i_authorurl">Chen Geng</a><sup>*</sup>, Hanzhe Hu, Fangyun Wei, Jianfeng Xiang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang</span>, <a target="_blank" href="https://jiajunwu.com/" class="jlyang_d_i_authorurl">Jiajun Wu</a><br/>
+	<span class="jlyang_d_i_c_name">Predictive 4D Generation with Latent State Machines</span><br/>
+	<span class="jlyang_d_i_c_refer">The 40th Annual Conference on Neural Information Processing Systems <b>(NeurIPS2026)</b></span><br/>
+	[<a href="#" onclick="show('66','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('66','bibtex');return false;">BibTex</a>] [<a href="#" onclick="alert('Coming soon');return false;">PDF</a>] [<a target="_blank" href="https://yuegao.me/lsm">Webpage</a>] [<a href="#" onclick="alert('Coming soon');return false;">arXiv</a>]<br/>
+	(<sup>*</sup>: Equal contributions)
 	</td>
 	</tr>
 	<tr style="width:100%;height:100%">
 	<td></td>
 	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
 	<div id="66_abstract">
-		Humans naturally leverage diverse sensing modalities to interact with the physical world, while most Vision-Language-Action (VLA) models for robotics rely solely on RGB observations. This limits their ability to perceive physical properties that are difficult or impossible to infer from RGB cameras, such as temperature, sound, or radar response. We present MuseVLA, an adaptive multimodal sensing VLA model that integrates novel sensors as on-demand tools for robotic manipulation. Given a task instruction and visual context, MuseVLA first generates a sensor token and target description that select the sensing modality to invoke and what to attend to, analogous to a tool call with arguments. It then converts the selected sensor measurement into a grounded sensor image, a unified intermediate representation that encodes heterogeneous readings for multimodal fusion and action generation. This design decouples sensor-specific processing from the VLA backbone, enabling efficient integration of diverse modalities. To reduce the need for expensive multisensory robot datasets, we further introduce a data synthesis pipeline that augments existing RGB video datasets with grounded sensor images, enabling generalization to unseen sensor-guided tasks. We evaluate MuseVLA on a real-world robot across challenging dexterous hand manipulation tasks that require multimodal sensing inputs, including temperature-guided pick-and-place, audio-driven object search, and radar-assisted hidden object retrieval. MuseVLA achieves 80.6% success rate on average, outperforming RGB-only and multisensory VLA baselines significantly, and exhibits strong zero-shot capabilities on unseen tasks.
+		What is the right representation for 4D (3D + time) generation of graphics assets conditioned on their current states? In this setting, an ideal 4D representation should support flexible geometric structure, empower long-horizon modeling, and utilize training data efficiently. We study this problem by considering a sufficiently challenging setting to stress test those properties: learning the generative distribution of the entire 4D lifespan of a plant, conditioned on a snapshot of its growth. We curate a large-scale dataset and benchmark for this setting, on which most existing 4D representations and accompanying generative models fail to deliver promising results. We analyze the pitfalls of existing representations and point out that the capacity of existing models is bounded by their representations: they are mostly augmenting a temporal dimension to an existing geometric representation, without a semantically-meaningful low-dimensional state representation. Instead, we argue for a framework for designing 4D representations by separately considering 3D state representations and temporal state transitions. We propose an instantiation of this framework using latent spaces of 3D foundation models and a transformer-based state transition model, effectively forming a finite state machine on a latent 3D space. Therefore, we name this instantiation a latent state machine and compare it against existing generative models on the proposed benchmark. Our evaluation shows that our model achieves state-of-the-art performance in expressiveness, data efficiency, and rendering quality, surpassing existing methods by a large margin.
 	</div>
 	<div id="66_bibtex">
-	@article{liu2026musevla,<br/>
-	&nbsp;&nbsp;author = {Liu, Xingyuming and Ma, Ruichun and Guo, Heyu and Li, Qixiu and Yang, Qingwen and Luo, Lin and Jiang, Shiqi and Xu, Chenren and Yang, Jiaolong and Guo, Baining},<br/>
-	&nbsp;&nbsp;title = {MuseVLA: An Adaptive Multimodal Sensing Vision-Language-Action Model for Robotic Manipulation},<br/>
-	&nbsp;&nbsp;inproceedings = {arXiv preprint arXiv:2606.17598},<br/>
+	@inproceedings{gao2026predictive,<br/>
+	&nbsp;&nbsp;author = {Gao, Yue and Geng, Chen and Hu, Hanzhe and Wei, Fangyun and Xiang, Jianfeng and Yang, Jiaolong and Wu, Jiajun},<br/>
+	&nbsp;&nbsp;title = {Predictive 4D Generation with Latent State Machines},<br/>
+	&nbsp;&nbsp;booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
 	}
 	</div>
@@ -524,10 +583,10 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 		Vision-language-action (VLA) models have achieved impressive generalization in robotic manipulation, and recent memory-augmented VLAs have relaxed the Markovian assumption by conditioning on past images or language summaries. Vision-based memory approaches address this by conditioning on sampled past image frames, but they are computationally expensive and fundamentally limited when temporal events are visually ambiguous, e.g., pushing a button multiple times with small movements. We propose FM-VLA, a VLA model with force-based memory, enabling temporal context reasoning for non-Markovian, contact-rich manipulation. We encode force histories into compact force memory tokens with a variational autoencoder (VAE) pretrained with force time series reconstruction. By projecting force latent representations and short state history as additional conditioning tokens to the action expert module, we enable VLAs to leverage accumulated contact event history to guide manipulation. We evaluate FM-VLA on three memory-dependent tasks, including finding a hidden block, pressing a button, and wiping a dish for a specific number of times. Our lightweight force memory achieves over 80% success rate with minimal inference overhead, significantly outperforming baseline approaches.
 	</div>
 	<div id="65_bibtex">
-	@article{li2026fmvla,<br/>
+	@inproceedings{li2026fmvla,<br/>
 	&nbsp;&nbsp;author = {Li, Ruicheng and Li, Qixiu and Ma, Ruichun and Deng, Yu and Luo, Lin and Du, Zhiying and Xiang, Jianfeng and Liang, Huizhi and Wang, Ruicheng and Yang, Jiaolong and Guo, Baining},<br/>
 	&nbsp;&nbsp;title = {FM-VLA: Force-based Memory for Vision-Language-Action Models in Contact-Rich Manipulation},<br/>
-	&nbsp;&nbsp;inproceedings = {The Conference on Robot Learning (CoRL)},<br/>
+	&nbsp;&nbsp;booktitle = {The Conference on Robot Learning (CoRL)},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
 	}
 	</div>
@@ -551,10 +610,10 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 		We present OctWorld, a video diffusion framework with persistent 3D memory for generating explorable, world-consistent, and high-fidelity visual scenes. Given a single image, OctWorld performs stable autoregressive world generation along user-specified camera trajectories. We focus on long-range generation, characterized by extended camera paths and wide viewpoint coverage, where preserving spatial consistency is particularly challenging when previously generated regions are revisited. To address this problem, we introduce OctMap, an extensible and spatially adaptive 3D memory that progressively fuses generated visual observations and their corresponding depth maps into a global representation. OctMap employs TSDF fusion within a dynamic sparse octree whose spatial resolution adapts to image evidence. This design preserves geometric and appearance details across diverse scene scales while maintaining low memory overhead. Experiments demonstrate that OctWorld generates long-range, spatially consistent videos and outperforms prior methods on both existing benchmarks and challenging long-range generation settings. OctMap also provides clear advantages over point-based caches and fixed-resolution TSDF volumes.
 	</div>
 	<div id="64_bibtex">
-	@article{lv2026octworld,<br/>
+	@inproceedings{lv2026octworld,<br/>
 	&nbsp;&nbsp;author = {Lv, Zelong and Xu, Sicheng and Xiang, Jianfeng and Wang, Ruicheng and Dong, Yue and Deng, Yu and Sun, Guangzhong and Yang, Jiaolong},<br/>
 	&nbsp;&nbsp;title = {OctWorld: Long-Range World-Consistent Video Generation with Octree-based 3D Mapping},<br/>
-	&nbsp;&nbsp;inproceedings = {European Conference on Computer Vision (ECCV)},<br/>
+	&nbsp;&nbsp;booktitle = {European Conference on Computer Vision (ECCV)},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
 	}
 	</div>
@@ -578,10 +637,10 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 		Vision-language-action models have advanced robotic manipulation but remain constrained by reliance on the large, teleoperation-collected datasets dominated by the static, tabletop scenes. We propose a simulation-first framework to verify VLA architectures before real-world deployment and introduce MobileManiBench, a large-scale benchmark for mobile-based robotic manipulation. Built on NVIDIA Isaac Sim and powered by reinforcement learning, our pipeline autonomously generates diverse manipulation trajectories with rich annotations (language instructions, multi-view RGB-depth-segmentation images, synchronized object/robot states and actions). MobileManiBench features 2 mobile platforms (parallel-gripper and dexterous-hand robots), 2 synchronized cameras (head and right wrist), 630 objects in 20 categories, 5 skills (open, close, pull, push, pick) with over 100 tasks performed in 100 realistic scenes, yielding 300K trajectories. This design enables controlled, scalable studies of robot embodiments, sensing modalities, and policy architectures, accelerating research on data efficiency and generalization. We benchmark representative VLA models and report insights into perception, reasoning, and control in complex simulated environments, with all code, datasets, and models publicly released.
 	</div>
 	<div id="63_bibtex">
-	@article{wang2026mobilemanibench,<br/>
+	@inproceedings{wang2026mobilemanibench,<br/>
 	&nbsp;&nbsp;author = {Wang, Wenbo and Wei, Fangyun and Li, Qixiu and Chen, Xi and Liang, Yaobo and Xu, Chang and Yang, Jiaolong and Guo, Baining},<br/>
 	&nbsp;&nbsp;title = {MobileManiBench: Simplifying Model Verification for Mobile Manipulation},<br/>
-	&nbsp;&nbsp;inproceedings = {European Conference on Computer Vision (ECCV)},<br/>
+	&nbsp;&nbsp;booktitle = {European Conference on Computer Vision (ECCV)},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
 	}
 	</div>
@@ -606,10 +665,10 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 		Recent progress in generalizable embodied control has been driven by large-scale pretraining of Vision-Language-Action (VLA) models. However, most existing approaches rely on large collections of robot demonstrations, which are costly to obtain and tightly coupled to specific embodiments. Human videos, by contrast, are abundant and capture rich interactions, providing diverse semantic and physical cues for real-world manipulation. Yet, embodiment differences and the frequent absence of task-aligned annotations make their direct use in VLA models challenging. This survey provides a unified view of how human videos are transformed into effective knowledge for VLA models. We categorize existing approaches into four classes based on the action-related in formation they derive: (i) latent action representations that encode inter-frame changes; (ii) predictive world models that forecast future frames; (iii) explicit 2D supervision that extracts image-plane cues; and (iv) explicit 3D reconstruction that recovers geometry or motion. Beyond this taxonomy, we highlight three key open challenges in this area: structuring unstructured videos into training ready episodes, grounding video-derived supervision into robot-executable actions under embodiment and viewpoint heterogeneity, and designing evaluation protocols that better predict real world deployment performance and transfer efficiency, thereby informing future research directions. A curated list of papers and resources is available at https://github.com/AaronFengZY/HumanCentricToVLA-Survey.
 	</div>
 	<div id="62_bibtex">
-	@article{feng2026human,<br/>
+	@inproceedings{feng2026human,<br/>
 	&nbsp;&nbsp;author = {Feng, Zhiyuan and Li, Qixiu and Liang, Huizhi and Yang, Rushuai and Shen, Yichao and Du, Zhiying and Zhang, Zhaowei and Deng, Yu and Li, Zhao and Zhao, Hao and Lu, Zongqing and Mees, Oier and Pollefeys, Marc and Yang, Jiaolong and Guo, Baining},<br/>
 	&nbsp;&nbsp;title = {From Human Videos to Robot Manipulation: A Survey on Scalable Vision-Language-Action Learning with Human-Centric Data},<br/>
-	&nbsp;&nbsp;inproceedings = {International Joint Conferences on Artificial Intelligence (IJCAI)},<br/>
+	&nbsp;&nbsp;booktitle = {International Joint Conferences on Artificial Intelligence (IJCAI)},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
 	}
 	</div>
@@ -633,10 +692,10 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 		Video diffusion models have significantly advanced portrait video generation, yet their high computational demands limit their use in interactive applications. This work presents a framework for streamable talking portrait video generation conditioned on speech audio and reference images. Designed meticulously for streaming scenarios, it features a causal video VAE for deep latent compression and an auto-regressive latent denoising model. Our causal VAE integrates a variable number of reference images as guidance, allowing the network to focus on dynamic information rather than static appearance, thereby enhancing compression efficacy and reconstruction quality. Additionally, we extend the residual auto-encoding paradigm to improve spatial-temporal causality handling in our VAE. The generator is based on a Rectified Flow Transformer architecture and produces video latents in a blockwise auto-regressive manner. Our method enables the real-time generation of high-quality talking portrait videos, achieving speeds significantly faster than baseline models. Furthermore, comprehensive experiments demonstrate that it is on par with or even outperforms these large models in realism, vividness, and video quality.
 	</div>
 	<div id="61_bibtex">
-	@article{xu2026realtime,<br/>
+	@inproceedings{xu2026realtime,<br/>
 	&nbsp;&nbsp;author = {Xu, Sicheng and Deng, Yu and Hu, Shoukang and Wang, Yichuan and Zhang, Yizhong and Chen, Zhan and Yang, Jiaolong and Guo, Baining},<br/>
 	&nbsp;&nbsp;title = {Real-Time Generation of Streamable Talking Portrait Video with Reference-Guided Deep Compression VAEs},<br/>
-	&nbsp;&nbsp;inproceedings = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},<br/>
+	&nbsp;&nbsp;booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
 	}
 	</div>
@@ -664,7 +723,7 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 	@inproceedings{liang2026hispatial,<br/>
 	&nbsp;&nbsp;author = {Liang, Huizhi and Shen, Yichao and Deng, Yu and Xu, Sicheng and Feng, Zhiyuan and Zhang, Tong and Liang, Yaobo and Yang, Jiaolong},<br/>
 	&nbsp;&nbsp;title = {HiSpatial: Taming Hierarchical 3D Spatial Understanding in Vision-Language Models},<br/>
-	&nbsp;&nbsp;inproceedings = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},<br/>
+	&nbsp;&nbsp;booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
 	}
 	</div>
@@ -2446,7 +2505,7 @@ Machine Vision and Applications (MVA)<br/>
 
 <div id="jlyang_footer" style="-webkit-text-size-adjust:100%;">
 <b><i>Declaimer:</i></b> <i>Papers provided on this page are for personal, research use only; copyright and all rights therein are retained by authors and/or other copyright holders.</i><br/>
-<b><i>Last update: Sep 5, 2026</i></b><br/>
+<b><i>Last update: Nov 1, 2026</i></b><br/>
 
 </div>
 </div>
