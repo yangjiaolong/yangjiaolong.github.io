@@ -3,7 +3,7 @@
 <!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"> -->
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="keywords" content="Jiaolong Yang,杨蛟龙,homepage,主页,Computer Vision,PhD,Microsoft Research Asia,MSRA,微软亚洲研究院,Trelli2,Trellis.2,Trellis,Trellis3D,Embodied AI,VASA,VASA-1,VASA-3D,MoGe,MoGe-2,3D Reconstruction,3D Face,3D Human,3D GAN,Face Synthesis,AniFaceGAN,AniPortraitGAN,GRAM,GRAM-HD,AdaMPI,NeRF,MPS-NeRF,VirtualCube,VCube,V-Cube,DIF,DIF-Net,DIFNet,Deep3DFace,Deep3DFaceReconstruction,DiscoFaceGAN,Reflection Removal,ERRNet,CEILNet,Neural Aggregation Network,NAN,Video Face,Go-ICP,GoICP,3D Registration" />
+<meta name="keywords" content="Jiaolong Yang,杨蛟龙,homepage,主页,Computer Vision,PhD,Microsoft Research Asia,MSRA,微软亚洲研究院,CogACT,CogACT2,VLA,VITRA,Egocenteric,Trelli2,Trellis.2,Trellis,Trellis3D,Embodied AI,Physical AI,VASA,VASA-1,VASA-3D,MoGe,MoGe-2,MoGe-3,MoGe-4D,3D Reconstruction,3D Face,3D Human,3D GAN,Face Synthesis,AniFaceGAN,AniPortraitGAN,GRAM,GRAM-HD,AdaMPI,NeRF,MPS-NeRF,VirtualCube,VCube,V-Cube,DIF,DIF-Net,DIFNet,Deep3DFace,Deep3DFaceReconstruction,DiscoFaceGAN,Reflection Removal,ERRNet,CEILNet,Neural Aggregation Network,NAN,Video Face,Go-ICP,GoICP,3D Registration" />
 <meta name="description" content="Jiaolong Yang's Homepage"/>
 <link rel="icon" type="x-icon" href="favicon.ico" />
 <title>Jiaolong Yang (杨蛟龙)'s Homepage</title>
@@ -97,8 +97,21 @@ function shownamedesc()
 	return false;
 }
 
+function toggleBioLanguage(link) {
+	var english = document.getElementById("bio-en");
+	var chinese = document.getElementById("bio-zh");
+	var showChinese = chinese.hidden;
+	english.hidden = showChinese;
+	chinese.hidden = !showChinese;
+	link.textContent = showChinese ? "En" : "中文";
+	link.lang = showChinese ? "en" : "zh-CN";
+	link.href = showChinese ? "#bio-en" : "#bio-zh";
+	return false;
+}
+
 var publicationTagMapById = {
-	"1001": ["embodied-ai"],
+	"72": ["embodied-ai"],
+	"71": ["3d-vision"],
 	"70": ["embodied-ai"],
 	"69": ["embodied-ai"],
 	"68": ["3d-vision"],
@@ -167,7 +180,8 @@ var publicationTagMapById = {
 	"5": ["3d-vision"],
 	"4": ["3d-vision"],
 	"3": ["3d-vision"],
-	"2": ["human-modeling"]
+	"2": ["human-modeling"],
+	"1001": ["embodied-ai"]
 };
 
 function getHardcodedPublicationTags(publicationId){
@@ -274,7 +288,7 @@ $(function(){
 <span id="jlyang_b_l_name">Jiaolong YANG (杨蛟龙)</span> <span style="padding:3px 0px 0px 10px;">(<a href="#" onclick="javascript:shownamedesc();return false;">?</a>)</span><br/>
 <span id="jlyang_b_l_title">Ph.D. (Computer Science and Engineering)</span>
 <p>
-Principal Researcher/Research Manager<br />
+Principal Researcher / Research Manager<br />
 Spatial Intelligence Group<br />
 Microsoft Research Asia (MSRA)<br />
 </p>
@@ -303,6 +317,9 @@ Yang (杨): the family name from my forefathers, the sixth most common surname i
 <td width="100%;overflow:scroll;">
 <div style="padding-left:1px;height:199px;width:910px;overflow:scroll;overflow-x:hidden;">
 <span style="color:#c90000;">
+[11/30/2026] <i>Released <a style="color:#c90000;text-decoration:underline;" href="https://microsoft.github.io/CogACT2" target="_blank">CogACT2</a>, a simple, compact (2.4B), yet remarkably strong VLA model for generalist robotic manipulation.</i><br/>
+[11/24/2026] <i>Released <a style="color:#c90000;text-decoration:underline;" href="https://microsoft.github.io/MoGe-4D/" target="_blank">MoGe-4D</a> for dense 4D motion and geometry estimation. An earlier version topped <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://www.kaggle.com/competitions/phys-ai-dynamic-4-d-reconstruction-challenge/leaderboard">ECCV'26 PhysAI Challenge</a></i><br/>
+[11/17/2026] <i><a style="color:#c90000;text-decoration:underline;" href="https://www.youtube.com/watch?v=LPX2UH0TnlM" target="_blank">VASA-2 Real-Time Photo Avatar</a> is now on Microsoft Foundry for enterprise users. Kudos to the whole team!</i><br/>
 [09/25/2026] <i>4 papers accepted by NeurIPS'26.</i><br/>
 [09/15/2024] <i>Invited to be an Area Chair for <a style="color:#c90000;text-decoration:underline;" href="https://cvpr.thecvf.com/Conferences/2027" target="_blank">CVPR 2027</a>.</i><br/>
 [08/19/2026] <i>Invited to be the panelist of <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://www.worldrobotconference.com/expo/event/250.html">WRC'26 "The Evolution of Embodied AI Foundation Models" Forum</a> organized by <a style="color:#c90000;text-decoration:underline;" target="_blank" href="https://www.galbot.com/">GalBot</a>.</i><br/>
@@ -389,16 +406,18 @@ Yang (杨): the family name from my forefathers, the sixth most common surname i
 <div class="jlyang_d_i_content">
 <table style="width:100%;-webkit-text-size-adjust:100%;" border="0" cellpadding="0" cellspacing="0">
 <tr style="height:100%;">
-<td width="300px"><span class="jlyang_d_i_title">Bio</span>
+<td width="300px"><span class="jlyang_d_i_title">Bio</span> <a class="jlyang_d_i_authorurl" lang="zh-CN" href="#bio-zh" aria-controls="bio-en bio-zh" onclick="return toggleBioLanguage(this)">中文</a>
 </td>
 </tr>
 </table>
 <table style="width:100%;margin-top:8px;-webkit-text-size-adjust:100%;" border="0" cellpadding="0" cellspacing="0">
 <tr style="height:100%;">
-<td width="100%">
-I'm currently a Principal Researcher and Research Manager in the Microsoft Research Asia (MSRA) Lab located in Beijing, China. I lead a talented team to do cutting-edge, foundational research in Spatial and Physical AI, including but not limited to 3D reconstruction and generation, physical AI embodiments, immersive AI experiences, and human-centric modeling. Part of my research outcomes has been transitioned into various Microsoft products and services, including Microsoft Copilot, Azure AI, Cognitive Services, Windows Hello, and XiaoIce, delivering real-world impact at scale. I serve regularly as the Area Chair/Senior Area Chair for CVPR/ICCV/ECCV/WACV, and I'm the Associate Editor for the prestigious journal International Journal on Computer Vision (IJCV). My research has been recognized with several distinct honors including the <i>Excellent PhD Thesis Award</i> from China Society of Image and Graphics (中国图像图形学会优博) in 2017 (only 4 recipients in China), the <i>Best Student Paper Award</i> of CVPR 2026, the <i>Best Paper Award</i> of IEEE VR 2022, and the <i>Best Paper Award Honorable Mention</i> of IEEE VR 2025, the <i>Best Paper Award</i> of IEEE AMFG 2019, and the <i>Youth Outstanding Paper Nomination Award</i> of WAIC 2026 (Top 20).
-<!--I'm currently a Principal Researcher and Research Manager in the Microsoft Research Asia (MSRA) Lab located in Beijing, China. I lead a talented team to do cutting-edge, foundational research in <b>Spatial and Physical AI</b>, including but not limited to 3D reconstruction and generation, physical AI embodiments, immersive AI experiences, and human-centric modeling. Part of my research outcomes has been transitioned into various Microsoft products and services, including Microsoft Copilot, Azure AI, Cognitive Services, Windows Hello, and XiaoIce, delivering real-world impact at scale. I serve regularly as the <b>Area Chair/Senior Area Chair</b> for CVPR/ICCV/ECCV/WACV, and I'm the <b>Associate Editor</b> for the prestigious journal International Journal on Computer Vision (IJCV). My research has been recognized with several distinct honors: the <b>CSIG Excellent PhD Thesis Award</b> (中国图像图形学会优博) in 2017 (only 4 recipients in China), the <b>WAIC Youth Outstanding Paper Nomination Award</b> in 2026 (Top 20), the <b>IEEE CVPR Best Student Paper Award</b> in 2026 , the <b>IEEE VR Best Paper Award</b> in 2022, and the <b>IEEE VR Best Paper Award Honorable Mention</b> in 2025, and the <b>IEEE AMFG Best Paper Award</b> in 2019.-->
-
+<td width="100%" id="bio-zh" lang="zh-CN" hidden>
+杨蛟龙，现任微软亚洲研究院 <b>(资深)首席研究员</b> 兼研究经理，带领团队从事空间与物理人工智能基础研究。研究方向包括空间重建、生成与理解，面向通用机器人的物理人工智能基础模型与智能体，以及以人为中心的视觉与生成式建模。以主要作者在CVPR/ICCV/ECCV/SIGGRAPH/NeurIPS/TPAMI等国际顶级会议和期刊发表论文<b>70余篇</b>，Google Scholar 引用<b>1.3万余次</b>，开源项目GitHub总星标超<b>3.5万次</b>。一系列研究成果已应用于 Microsoft Foundry、Azure AI、Copilot、Cognitive Services、Windows Hello等产品与服务供广泛用户使用。多次担任 CVPR/ICCV/ECCV/WACV 等会议的<b>领域主席或资深领域主席</b>，现任顶级期刊《国际计算机视觉杂志》（IJCV）和《IEEE 可视化与计算机图形学汇刊》（TVCG）<b>副主编</b>。曾获<b>2017 中国图像图形学会优秀博士学位论文奖</b>（全国仅4篇获奖）、<b>CVPR 2026 最佳学生论文奖</b>、<b>IEEE VR 2022 最佳论文奖</b>、<b>IEEE VR 2025 最佳论文提名奖</b>、<b>IEEE AMFG 2019 最佳论文奖</b> 及 <b>2026 世界人工智能大会青年优秀论文提名奖</b>。</p>
+<p>2016 年获澳大利亚国立大学与北京理工大学双博士学位，师从<a href="https://users.cecs.anu.edu.au/~hongdong/" target="_blank" class="jlyang_d_i_authorurl">Hongdong Li</a>教授和<a href="https://cs.bit.edu.cn/szdw/jsml/js/jyd/index.htm" target="_blank" class="jlyang_d_i_authorurl">贾云得</a>教授。2015 年 11 月至 2016 年 3 月，在微软亚洲研究院 视觉计算组 任研究实习生，实习导师为<a href="https://www.ganghua.org/" target="_blank" class="jlyang_d_i_authorurl">Gang Hua</a>博士；2016 年 7 月至 8 月以访问学生身份于美国哈佛大学学习，合作导师为 <a href="https://vcg.seas.harvard.edu/people" target="_blank" class="jlyang_d_i_authorurl">Hanspeter Pfister</a> 教授和<a href="https://deqings.github.io/" target="_blank" class="jlyang_d_i_authorurl">Deqing Sun</a>博士。同年 9 月正式加入微软亚洲研究院。</p>
+</td>
+<td width="100%" id="bio-en" lang="en">
+I'm currently a Principal Researcher and Research Manager in the Microsoft Research Asia (MSRA) Lab located in Beijing, China. I lead a talented team to do cutting-edge, foundational research in Spatial and Physical AI, including but not limited to spatial reconstruction, generation, and understanding, physical AI fundation models and agents for generlist robots, and human-centric vision and generative modeling. Various outcomes of my research have been integrated into Microsoft products and services, including Microsoft Foundry, Azure AI, Copilot, Cognitive Services, Windows Hello, and XiaoIce, delivering real-world impact at scale. I serve regularly as the Area Chair/Senior Area Chair for CVPR/ICCV/ECCV/WACV, and I'm the Associate Editor for two prestigious journals: International Journal on Computer Vision (IJCV) and IEEE Transactions on Visualization and Computer Graphics (TVCG). My research has been recognized with several distinct honors including the <i>Excellent PhD Thesis Award</i> from China Society of Image and Graphics (中国图像图形学会优博) in 2017 (only 4 recipients in China), the <i>Best Student Paper Award</i> of CVPR 2026, the <i>Best Paper Award</i> of IEEE VR 2022, and the <i>Best Paper Award Honorable Mention</i> of IEEE VR 2025, the <i>Best Paper Award</i> of IEEE AMFG 2019, and the <i>Youth Outstanding Paper Nomination Award</i> of WAIC 2026.
 <p>Before joining MSRA in Sep 2016, I received dual PhD degrees from The Australian National University (Advisor: Prof. <a href="https://users.cecs.anu.edu.au/~hongdong/" target="_blank" class="jlyang_d_i_authorurl">Hongdong Li</a>) and Beijing Institute of Technology (Advisor: Prof. <a href="https://cs.bit.edu.cn/szdw/jsml/js/jyd/index.htm" target="_blank" class="jlyang_d_i_authorurl">Yunde Jia</a>) in 2016. I was a research intern at Microsoft Research Asia from Nov 2015 to Mar 2016 (Mentor: Dr. <a href="https://www.ganghua.org/" target="_blank" class="jlyang_d_i_authorurl">Gang Hua</a>), and was a visiting student at Harvard University between Jul 2016 and Aug 2016 (Host: Prof. <a href="https://vcg.seas.harvard.edu/people" target="_blank" class="jlyang_d_i_authorurl">Hanspeter Pfister</a> and Dr. <a href="https://deqings.github.io/" target="_blank" class="jlyang_d_i_authorurl">Deqing Sun</a>).  Even earlier in my academic studies, I was a prolific coder, a commercial system builder, a frequent competition winner, and a multi-time National Scholarship recipient.</p>
 </td>
 </tr>
@@ -432,27 +451,47 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 <table id="jlyang_papertable" style="width:100%;margin-top:8px;" border="0" cellpadding="0" cellspacing="0">
 
 <tr>
-	<td width="132px"><a name="BCP" id="BCP"><img src="arxiv26_bcp.jpg" width="140"/></a>
-	</td>
-	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Weichen Xu<sup>*</sup>, Zhenhua Liu<sup>*</sup>, Lin Luo, Yaobo Liang, Chengtang Yao, Qingyu Mei, Jian Cao, Xixin Cao, Xing Zhang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span>, Baining Guo<br/>
-	<span class="jlyang_d_i_c_name">Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution</span><br/>
+	<td width="132px"><a id="cogact2"><img src="arxiv26_cogact2.jpg" width="140"/></a></td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Y. Liang, L. Luo, C. Yao, Z. Liu, X. Chen, S. Xu, X. Liu, Q. Yang, H. Liang, L. Kong, Z. Lin, H. Dong, Z. Zhang, Q. Li, Z. Feng, Y. Lin, Y. Zhang, H. Chen, L. Sun, C. Xu, Z. Gu, X. Jin, B. Guo, <span class="jlyang_d_i_c_emphasize">J. Yang</span><br/>
+	<span class="jlyang_d_i_c_name">CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation</span><br/>
 	<span class="jlyang_d_i_c_refer">arXiv preprint, 2026</span><br/>
-	[<a href="#" onclick="show('70','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('70','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2608.03483">PDF</a>] [<a target="_blank" href="https://fleetfootwork.github.io/BCP/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2608.03483">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2608.03483">arXiv</a>]<br/>
-	(<sup>*</sup>: Equal contributions <sup>$</sup>: Corresponding author)
+	[<a href="#" onclick="show('72','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('72','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2611.37948">PDF</a>] [<a target="_blank" href="https://microsoft.github.io/CogACT2">Webpage</a>] [<a target="_blank" href="https://arxiv.org/abs/2611.37948">arXiv</a>]<br/>
+	<!--(<sup>$</sup>: Corresponding author)-->
 	</td>
-	</tr>
-	<tr style="width:100%;height:100%">
+</tr>
+<tr style="width:100%;height:100%">
 	<td></td>
 	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
-	<div id="70_abstract">
-		Existing chunk-based Vision-Language-Action (VLA) models execute a fixed number of actions (i.e., execution horizon) before replanning, turning replanning into a task-agnostic periodic schedule that is independent of task progress. As a result, when no replanning boundary falls before a critical manipulation stage, it is executed from a stale chunk rather than a freshly replanned one. To address this limitation, we propose Bernoulli-Continuation Policy (BCP), a lightweight, plug-and-play framework for adaptive horizon execution that keeps the base VLA frozen. Given a fixed-length action chunk, its continuation head decomposes execution-horizon selection into a sequence of continue-or-replan decisions, which imposes an ordinal, prefix-sharing inductive bias over candidate horizons rather than treating them as independent classes. Since the optimal horizon for each chunk is not observable, we train this head with reinforcement learning from trajectory-level outcomes and introduce a Replanning-Efficiency Reward that jointly rewards task success and efficient VLA usage, discouraging the policy from collapsing to unnecessarily short horizons. On RoboTwin 2.0 with LingBot-VLA as the base policy, BCP improves the average success rate by +11.08% on 13 low-success tasks and from 89.88% to 93.94% (+4.06%) across all 50 tasks. Although trained only under the Clean setting, BCP generalizes to the Randomized setting, raising the average success rate by +4.06%. It also transfers to a different base policy π0.5, achieving a better result on LIBERO (+1.7%) and, notably, on the harder LIBERO-PRO (+6.8%), where its advantage widens as tasks become more difficult. On a real robot, BCP lifts success from 74% to 92% and from 44% to 84% on two manipulation tasks. Meanwhile, its negligible overhead, combined with higher success, makes BCP's overall runtime even lower than the fixed-horizon baselines.
+	<div id="72_abstract">Since the emergence of vision-language-action (VLA) models, research in generalist robot manipulation has increasingly focused on more complex models, incorporating diverse priors and broader modeling frameworks. While they have delivered increasingly strong results, we investigate how far a simple, general-purpose VLA architecture can go through effective supervision and pretraining. We present CogACT2, a deliberately simple VLA model for generalist robot manipulation. Our model combines a vision-language model with an action transformer and contains only 2.4B total parameters. We curate heterogeneous robot demonstrations and unify their actions in camera space through robust calibration. To extend supervision, we introduce ImageAct, which uses scene geometry to convert still images into robot motion targets. Despite its simplicity and compact size, our model outperforms a broad range of state-of-the-art models on diverse simulation benchmarks and achieves strong performance across three real robots on bimanual manipulation and dexterous hand tasks. Comprehensive analysis demonstrates the effectiveness of ImageAct and identifies key training and inference choices that contribute to strong VLA performance. These results demonstrate that simple VLA architectures can achieve strong generalist manipulation capabilities through scalable supervision and effective pretraining.</div>
+	<div id="72_bibtex">
+	@article{liang2026cogact2,<br/>
+	&nbsp;&nbsp;author = {Yaobo Liang and Lin Luo and Chengtang Yao and Zhenhua Liu and Xi Chen and Sicheng Xu and Xingyuming Liu and Qingwen Yang and Huizhi Liang and Lingyu Kong and Zili Lin and Huanshuo Dong and Zhiyan Zhang and Qixiu Li and Zhiyuan Feng and Yuchen Lin and Yizhong Zhang and Hao Chen and Lijun Sun and Chenren Xu and Ziqing Gu and Xin Jin and Baining Guo and Jiaolong Yang},<br/>
+	&nbsp;&nbsp;title = {{CogACT2}: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation},<br/>
+	&nbsp;&nbsp;journal = {arXiv preprint arXiv:2611.xxxxx},<br/>
+	&nbsp;&nbsp;year = {2026},<br/>
+	}
 	</div>
-	<div id="70_bibtex">
-	@article{xu2026continue,<br/>
-	&nbsp;&nbsp;author = {Xu, Weichen and Liu, Zhenhua and Luo, Lin and Liang, Yaobo and Yao, Chengtang and Mei, Qingyu and Cao, Jian and Cao, Xixin and Zhang, Xing and Yang, Jiaolong and  Guo, Baining},<br/>
-	&nbsp;&nbsp;title = {Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution},<br/>
-	&nbsp;&nbsp;journal = {arXiv preprint arXiv:2608.03483},<br/>
-	&nbsp;&nbsp;year = {2026}<br/>
+	</td>
+</tr>
+
+<tr>
+	<td width="132px"><a id="moge4d"><img src="arxiv26_moge4d.jpg" width="140"/></a></td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Ruicheng Wang, Linlin Xin, Sicheng Xu, Jianfeng Xiang, Zelong Lv, Yu Deng, Yue Dong, Guangzhong Sun, Tong Zhang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang</span><br/>
+	<span class="jlyang_d_i_c_name">MoGe-4D: Efficient, Flexible, and Unified Dense 4D Reconstruction and Tracking</span><br/>
+	<span class="jlyang_d_i_c_refer">arXiv preprint, 2026</span><br/>
+	[<a href="#" onclick="show('71','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('71','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2611.32198">PDF</a>] [<a target="_blank" href="https://microsoft.github.io/MoGe-4D/">Webpage</a>] [<a target="_blank" href="https://arxiv.org/abs/2611.32198">arXiv</a>]
+	</td>
+</tr>
+<tr style="width:100%;height:100%">
+	<td></td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
+	<div id="71_abstract">Reconstructing dynamic scenes from RGB video requires reasoning about both 3D geometry and motion across viewpoints, yet existing methods either split reconstruction and tracking into fragmented pipelines or face prohibitive dense spatiotemporal decoding costs. We introduce MoGe-4D, a feed-forward framework that unifies geometry and motion prediction via ordered queries of paired allocentric and egocentric dynamic point maps. Each query maps source pixels to a target time simultaneously in both camera frames, resolving relative camera pose in closed form while flexibly serving depth, dynamic registration, and dense 3D tracking. For efficient dense querying, MoGe-4D decouples scene modeling from query decoding: a high-capacity context encoder caches coarse global spatiotemporal features once, while a lightweight query encoder rapidly decodes dense point maps at flexible resolutions. Furthermore, as supervising dense 4D queries demands continuous 3D correspondences whose raw trajectory storage is prohibitive, we introduce RigIDTrack, a synthetic data pipeline and dataset that compresses surface dynamics into rigidity-regularized affine bodies, recovering exact arbitrary-frame 3D trajectories with ~15% storage overhead over RGB-D video. Across diverse benchmarks, MoGe-4D achieves state-of-the-art dense 3D tracking, matches dedicated 3D foundation models in reconstruction, and runs substantially faster than prior 4D baselines.</div>
+	<div id="71_bibtex">
+	@article{wang2026moge4d,<br/>
+	&nbsp;&nbsp;title = {{MoGe-4D}: Efficient, Flexible, and Unified Dense 4D Reconstruction and Tracking},<br/>
+	&nbsp;&nbsp;author = {Ruicheng Wang and Linlin Xin and Sicheng Xu and Jianfeng Xiang and Zelong Lv and Yu Deng and Yue Dong and Guangzhong Sun and Tong Zhang and Jiaolong Yang},<br/>
+	&nbsp;&nbsp;journal = {arXiv preprint arXiv:2611.32198},<br/>
+	&nbsp;&nbsp;year = {2026},<br/>
 	}
 	</div>
 	</td>
@@ -479,6 +518,33 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 	&nbsp;&nbsp;title = {MuseVLA: An Adaptive Multimodal Sensing Vision-Language-Action Model for Robotic Manipulation},<br/>
 	&nbsp;&nbsp;journal = {arXiv preprint arXiv:2606.17598},<br/>
 	&nbsp;&nbsp;year = {2026}<br/>
+	}
+	</div>
+	</td>
+</tr>
+
+<tr>
+	<td width="132px"><a name="BCP" id="BCP"><img src="arxiv26_bcp.jpg" width="140"/></a>
+	</td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Weichen Xu<sup>*</sup>, Zhenhua Liu<sup>*</sup>, Lin Luo, Yaobo Liang, Chengtang Yao, Qingyu Mei, Jian Cao, Xixin Cao, Xing Zhang, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span>, Baining Guo<br/>
+	<span class="jlyang_d_i_c_name">Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution</span><br/>
+	<span class="jlyang_d_i_c_refer">The 41st AAAI Conference on Artificial Intelligence <b>(AAAI2027)</b></span><br/>
+	[<a href="#" onclick="show('70','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('70','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2608.03483">PDF</a>] [<a target="_blank" href="https://fleetfootwork.github.io/BCP/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/pdf/2608.03483">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2608.03483">arXiv</a>]<br/>
+	(<sup>*</sup>: Equal contributions <sup>$</sup>: Corresponding author)
+	</td>
+	</tr>
+	<tr style="width:100%;height:100%">
+	<td></td>
+	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">
+	<div id="70_abstract">
+		Existing chunk-based Vision-Language-Action (VLA) models execute a fixed number of actions (i.e., execution horizon) before replanning, turning replanning into a task-agnostic periodic schedule that is independent of task progress. As a result, when no replanning boundary falls before a critical manipulation stage, it is executed from a stale chunk rather than a freshly replanned one. To address this limitation, we propose Bernoulli-Continuation Policy (BCP), a lightweight, plug-and-play framework for adaptive horizon execution that keeps the base VLA frozen. Given a fixed-length action chunk, its continuation head decomposes execution-horizon selection into a sequence of continue-or-replan decisions, which imposes an ordinal, prefix-sharing inductive bias over candidate horizons rather than treating them as independent classes. Since the optimal horizon for each chunk is not observable, we train this head with reinforcement learning from trajectory-level outcomes and introduce a Replanning-Efficiency Reward that jointly rewards task success and efficient VLA usage, discouraging the policy from collapsing to unnecessarily short horizons. On RoboTwin 2.0 with LingBot-VLA as the base policy, BCP improves the average success rate by +11.08% on 13 low-success tasks and from 89.88% to 93.94% (+4.06%) across all 50 tasks. Although trained only under the Clean setting, BCP generalizes to the Randomized setting, raising the average success rate by +4.06%. It also transfers to a different base policy π0.5, achieving a better result on LIBERO (+1.7%) and, notably, on the harder LIBERO-PRO (+6.8%), where its advantage widens as tasks become more difficult. On a real robot, BCP lifts success from 74% to 92% and from 44% to 84% on two manipulation tasks. Meanwhile, its negligible overhead, combined with higher success, makes BCP's overall runtime even lower than the fixed-horizon baselines.
+	</div>
+	<div id="70_bibtex">
+	@inproceedings{xu2026continue,<br/>
+	&nbsp;&nbsp;author = {Xu, Weichen and Liu, Zhenhua and Luo, Lin and Liang, Yaobo and Yao, Chengtang and Mei, Qingyu and Cao, Jian and Cao, Xixin and Zhang, Xing and Yang, Jiaolong and  Guo, Baining},<br/>
+	&nbsp;&nbsp;title = {Continue or Replan? Bernoulli-Continuation Policy Learning for Adaptive Horizon Execution},<br/>
+	&nbsp;&nbsp;booktitle = {AAAI Conference on Artificial Intelligence (AAAI)},<br/>
+	&nbsp;&nbsp;year = {2027}<br/>
 	}
 	</div>
 	</td>
@@ -599,7 +665,7 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;">Zelong Lv<sup>+</sup>, Sicheng Xu, Jianfeng Xiang, Ruicheng Wang, Yue Dong, Yu Deng, Guangzhong Sun, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang</span><sup>$</sup><br/>
 	<span class="jlyang_d_i_c_name">OctWorld: Long-Range World-Consistent Video Generation with Octree-based 3D Mapping</span><br/>
 	<span class="jlyang_d_i_c_refer">The 19th European Conference on Computer Vision <b>(ECCV2026)</b></span><br/>
-	[<a href="#" onclick="show('64','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('64','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2609.03919">PDF</a>] [<a target="_blank" href="https://maxtirerror.github.io/octworldpage/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/abs/2609.03919">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2609.03919">arXiv</a>]<br/>
+	[<a href="#" onclick="show('64','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('64','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://arxiv.org/pdf/2609.03919">PDF</a>] [<a target="_blank" href="https://microsoft.github.io/OctWorld/">Webpage</a>] <!--[<a target="_blank" href="https://arxiv.org/abs/2609.03919">Suppl. Material</a>]--> [<a target="_blank" href="https://arxiv.org/abs/2609.03919">arXiv</a>]<br/>
 	(<sup>+</sup>: Intern at MSRA <sup>$</sup>: Corresponding author)
 	</td>
 	</tr>
@@ -925,7 +991,8 @@ By keywords: <a href="#" onclick="show('10','bibtex');return false;">All</a>, <a
 	<td style="background:#F6F6F6;padding-left:10px;padding-right:4px;"><a href="https://sjtu-characterlab.github.io/" target="_blank" class="jlyang_d_i_authorurl">Ye Pan</a>, Chang Liu, Sicheng Xu, Shuai Tan, <span class="jlyang_d_i_c_emphasize">Jiaolong Yang<sup>$</sup></span><br/>
 	<span class="jlyang_d_i_c_name">VASA-Rig: Audio-Driven 3D Facial Animation with 'Live' Mood Dynamics in Virtual Reality</span><br/>
 	<span class="jlyang_d_i_c_refer">IEEE Conference on Virtual Reality and 3D User Interfaces <b>(VR2025)</b> (& <b>IEEE TVCG</b>)</span> (<span style="color:#e60000"><b><a href="VASA-Rig_IEEE_VR_2025_HM.png" target="_blank" style="color:#e60000;text-decoration:underline;">Best Paper Award Honorable Mention</a></b></span>)<br/>
-	[<a href="#" onclick="show('52','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('52','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://ieeexplore.ieee.org/document/10916977">PDF</a>] [<a target="_blank" href="https://ieeexplore.ieee.org/document/10916977">Webpage</a>] <!--[<a target="_blank" href="https://ieeexplore.ieee.org/document/10916977">Suppl. Material</a>]--> [<a target="_blank" href="https://ieeexplore.ieee.org/document/10916977">arXiv</a>]
+	[<a href="#" onclick="show('52','abstract');return false;">Abstract</a>] [<a href="#" onclick="show('52','bibtex');return false;">BibTex</a>] [<a target="_blank" href="https://ieeexplore.ieee.org/document/10916977">PDF</a>] [<a target="_blank" href="https://ieeexplore.ieee.org/document/10916977">Webpage</a>] <!--[<a target="_blank" href="https://ieeexplore.ieee.org/document/10916977">Suppl. Material</a>]--> [<a target="_blank" href="https://ieeexplore.ieee.org/document/10916977">arXiv</a>]<br />
+	(<sup>$</sup>: Corresponding author)
 	</td>
 	</tr>
 	<tr style="width:100%;height:100%">
@@ -2427,7 +2494,7 @@ Lei Chen, Mingtao Pei and <span class="jlyang_d_i_c_emphasize">Jiaolong Yang</sp
 <tr style="height:100%;-webkit-text-size-adjust:100%;">
 <td width="100%">
 <i><span class="jlyang_d_i_c_emphasize">Conference Area Chair/Lead AC/Senior AC:</span></i><br/> 
-IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2021, 2022<br/> 
+IEEE Conference on Computer Vision and Pattern Recognition (CVPR), 2021, 2022, 2027<br/> 
 International Conference on Computer Vision (ICCV), 2021, 2025<br/> 
 Winter Conference on Applications of Computer Vision (WACV), 2022<br/> 
 European Conference on Computer Vision (ECCV), 2024, 2026<br/> 
@@ -2504,8 +2571,8 @@ Machine Vision and Applications (MVA)<br/>
 
 
 <div id="jlyang_footer" style="-webkit-text-size-adjust:100%;">
-<b><i>Declaimer:</i></b> <i>Papers provided on this page are for personal, research use only; copyright and all rights therein are retained by authors and/or other copyright holders.</i><br/>
-<b><i>Last update: Nov 1, 2026</i></b><br/>
+<!--<b><i>Declaimer:</i></b> <i>Papers provided on this page are for personal, research use only; copyright and all rights therein are retained by authors and/or other copyright holders.</i><br/>-->
+<b><i>Last update: Dec 1, 2026</i></b><br/>
 
 </div>
 </div>
